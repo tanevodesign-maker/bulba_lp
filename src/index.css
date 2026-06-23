@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — tokens
+   Tailwind v4 reads @theme to generate utility classes:
+   bg-surface, text-ink, max-w-container, rounded-card, etc.
+   ============================================================ */
+@theme {
+  /* — Color palette — */
+  --color-surface: #f7f6f3;   /* primary page background — off-white */
+  --color-surface-2: #f4ece0; /* alternating / sunken sections */
+  --color-card: #ffffff;      /* cards on top of surface */
+
+  --color-ink: #1c1a17;       /* primary text */
+  --color-ink-soft: #57514a;  /* secondary text */
+  --color-ink-muted: #8c857c; /* captions, meta */
+
+  --color-line: #e7ddd0;      /* hairline borders on surface */
+
+  --color-brand: #1c1a17;     /* primary action — swap for a hue later */
+  --color-brand-hover: #2e2b27;
+  --color-accent: #c2613d;    /* warm accent for highlights */
+  --color-accent-blue: #0090ff;  /* brand accent — blue */
+  --color-accent-pink: #ffb4fe;  /* brand accent — pink */
+  --color-accent-green: #00ca8d; /* brand accent — green */
+
+  /* — Typography scale — */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display: 3.75rem;     /* hero */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+
+  /* — Layout — */
+  --container-max: 75rem;      /* 1200px content rail */
+
+  /* — Radii — */
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* — Shadows (soft, premium) — */
+  --shadow-card: 0 1px 2px rgba(28, 26, 23, 0.04), 0 8px 24px -12px rgba(28, 26, 23, 0.12);
+  --shadow-card-hover: 0 2px 4px rgba(28, 26, 23, 0.05), 0 18px 40px -16px rgba(28, 26, 23, 0.22);
+
+  /* — Motion — */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* — Animations — */
+  --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Consistent focus ring for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
