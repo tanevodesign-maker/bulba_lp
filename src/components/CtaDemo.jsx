@@ -13,7 +13,7 @@ export default function CtaDemo() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[32px] bg-[#FFB4FE] p-6 sm:p-10 lg:p-14"
+          className="relative overflow-hidden rounded-[32px] bg-[#E8CEFF] p-6 sm:p-10 lg:p-14"
         >
           {/* Dot grid overlay */}
           <div
@@ -95,9 +95,14 @@ export default function CtaDemo() {
                 creators for your category. Just pick a time that works for you
                 and let&rsquo;s get started.
               </p>
-              <button className="mt-8 inline-flex items-center px-5 py-2.5 rounded-[10px] bg-ink text-surface text-sm font-medium hover:bg-brand-hover transition-colors cursor-pointer">
-                Book a call
-              </button>
+              <div className="mt-8 flex flex-wrap items-center gap-2">
+                <button className="inline-flex items-center px-5 py-2.5 rounded-[10px] bg-ink text-surface text-sm font-medium hover:bg-brand-hover transition-colors cursor-pointer">
+                  Book a call
+                </button>
+                <button className="inline-flex items-center px-5 py-2.5 rounded-[10px] bg-transparent text-ink text-sm font-medium hover:bg-ink/5 transition-colors cursor-pointer">
+                  I&rsquo;ll start on my own
+                </button>
+              </div>
             </div>
           </div>
         </motion.div>
